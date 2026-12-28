@@ -1,4 +1,4 @@
-<project name="spiralcraft-cms" default="pack" basedir=".">
+<project name="spiralcraft-cms" default="pack" basedir="." xmlns:if="ant:if">
 
   <property name="organization" value="spiralcraft"/>
   <property name="module" value="cms"/>
@@ -8,7 +8,21 @@
   <property name="node-home" location="C:/Program Files/nodejs"/>
   <property name="war.dir" location="test/war"/>
   
+
+  <import file="build-node.xml"/>
+
+  <condition property="os.windows">
+    <os family="windows"/>
+  </condition>
+
+  <fnm-node version="24" if:set="os.windows" />
+
+  <!-- only needed if you want to keep your existing property names -->
+  <property name="node.windows"              value="${node.exe}"/>
+  <property name="node-modules.home.windows" value="${node.modules}"/>  
+
   <import file="../../build/build-common.xml"/>
+
   
   <target name="launch" description="Launch test server">
     <ant antfile="LAUNCH.ant.xml" dir="test/run"/>

@@ -1,0 +1,37 @@
+<project name="build-node" xmlns:unless="ant:unless">
+
+  <!-- Resolves an fnm-managed Node install. Sets:
+         @{prefix}.home     install dir
+         @{prefix}.exe      node.exe
+         @{prefix}.modules  global node_modules
+       Runs only once per build for a given prefix. -->
+  <macrodef name="fnm-node">
+    <attribute name="version"/>
+    <attribute name="prefix" default="node"/>
+    <sequential>
+      <exec executable="fnm"
+            unless:set="@{prefix}.home"
+            outputproperty="@{prefix}.home"
+            errorproperty="@{prefix}.fnm.err"
+            resultproperty="@{prefix}.fnm.rc"
+            failonerror="false">
+        <arg value="exec"/>
+        <arg value="--using=@{version}"/>
+        <arg value="--"/>
+        <arg value="node"/>
+        <arg value="-e"/>
+        <arg value="process.stdout.write(require('path').dirname(process.execPath))"/>
+      </exec>
+
+      <fail message="fnm could not resolve Node @{version}: ${@{prefix}.fnm.err}">
+        <condition>
+          <not><available file="${@{prefix}.home}/node.exe"/></not>
+        </condition>
+      </fail>
+
+      <property name="@{prefix}.exe"     location="${@{prefix}.home}/node.exe"/>
+      <property name="@{prefix}.modules" location="${@{prefix}.home}/node_modules"/>
+    </sequential>
+  </macrodef>
+
+</project>
