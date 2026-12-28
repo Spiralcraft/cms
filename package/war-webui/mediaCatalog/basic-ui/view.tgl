@@ -63,11 +63,11 @@
                   <li>
                     <div class="sc-cms-comment">
                       <div class="byline">
-                        <span class="poster"><%=displayName??[@swa:User].@forId(commenterId).commonName??"Anonymous"/%></span>  
+                        <span class="poster"><%:displayName??[@swa:User].@forId(commenterId).commonName??"Anonymous"/%></span>  
                         <span class="date">  <%DateFormat x="commentDate" format="yyyy-MM-dd  h:mm a"/%></span>
                       </div>
                       <div class="content">
-                        <%=content/%>
+                        <%:content/%>
                       </div>
                     </div>
                   </li>
